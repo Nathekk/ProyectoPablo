@@ -3,10 +3,10 @@ import type {RespuestaJuegos} from "../../Typescript/Videojuego.ts";
 import styled from "@emotion/styled";
 import Cargando from "./Cargando.tsx";
 import {Tarjeta} from "../ui/Tarjeta.tsx";
-import {Centrado} from "../ui/Contenedor.tsx";
 
 const TarjetaContador = styled(Tarjeta)`
-    max-width: 300px;
+    width: 300px;
+    box-sizing: border-box;
 `;
 
 const Numero = styled.h1`
@@ -27,15 +27,13 @@ function ContadorJuegos() {
     if (isLoading) return <Cargando/>;
     if (error) return <p>Error: {error}</p>;
 
-    const totalJuegos = data?.results.length ?? 0;
+    const totalJuegos = data?.count ?? 0;
 
     return (
-        <Centrado>
-            <TarjetaContador>
-                <Numero>{totalJuegos}</Numero>
-                <Texto>Videojuegos</Texto>
-            </TarjetaContador>
-        </Centrado>
+        <TarjetaContador>
+            <Numero>{totalJuegos}</Numero>
+            <Texto>Videojuegos</Texto>
+        </TarjetaContador>
     );
 }
 

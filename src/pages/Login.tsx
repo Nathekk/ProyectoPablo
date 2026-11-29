@@ -60,6 +60,11 @@ function Login() {
                 rol: respuesta.user.rol,
             });
             navigate("/");
+            if (respuesta.user.rol === "admin") {
+                navigate("/inicio");
+            } else {
+                navigate("/login");
+            }
         }
     }
 

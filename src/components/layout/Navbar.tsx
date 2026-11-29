@@ -75,6 +75,8 @@ function Navbar() {
     const {isAuthenticated: esAutenticado, usuario, logout} = useAuth();
     const navigate = useNavigate();
 
+    const esAdmin = esAutenticado && usuario?.rol === "admin";
+
     function handleLogout() {
         logout();
         navigate("/login");
@@ -87,18 +89,18 @@ function Navbar() {
                 <NombreMarca>GameAdmin</NombreMarca>
             </Marca>
             <ContenedorDerecha>
-                <Links>
-                    <li><Enlace to="/">Inicio</Enlace></li>
-                    <li><Enlace to="/juegos">Videojuegos</Enlace></li>
-                    <li><Enlace to="/usuarios">Usuarios</Enlace></li>
-                </Links>
+                {esAdmin && (
+                    <Links>
+                        <li><Enlace to="/inicio">Inicio</Enlace></li>
+                        <li><Enlace to="/juegos">Videojuegos</Enlace></li>
+                        <li><Enlace to="/usuarios">Usuarios</Enlace></li>
+                    </Links>
+                )}
 
-                {esAutenticado ? (
+                {esAdmin ? (
                     <>
-                        <Nombre>{usuario?.nombre ?? "usuario"}</Nombre>
-                        <BotonLogout type="button" onClick={handleLogout}>
-                            Logout
-                        </BotonLogout>
+                        <Nombre>{usuario?.nombre}</Nombre>
+                        <BotonLogout type="button" onClick={handleLogout}>Logout</BotonLogout>
                     </>
                 ) : (
                     <Enlace to="/login">

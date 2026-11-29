@@ -21,6 +21,8 @@ const Buscador = styled(Campo)`
     padding: ${({theme}) => theme.espaciado.sm};
     margin-bottom: ${({theme}) => theme.espaciado.sm};
     box-sizing: border-box;
+    margin-top: ${({theme}) => theme.espaciado.xl};
+    margin-left: 50px;
 `;
 
 const URL_MONGO = "http://localhost:3000";

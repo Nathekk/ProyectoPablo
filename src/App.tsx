@@ -11,6 +11,7 @@ import NuevoJuego from "./pages/NuevoJuego.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import EditarJuego from "./pages/EditarJuego.tsx";
 import EditarUsuario from "./pages/EditarUsuario.tsx";
+import RutaPrivada from "./components/RutaPrivada.tsx";
 
 const Pagina = styled.div`
     background-color: ${({theme}) => theme.color.fondo};
@@ -31,21 +32,37 @@ function App() {
             <Navbar/>
             <Contenido>
                 <Routes>
-                    <Route path="/" element={<Navigate to="/inicio"/>}/>
-                    <Route path="/inicio" element={<Inicio/>}/>
-                    <Route path="/juegos" element={<ListaJuegos/>}/>
+                    {/* Públicas */}
                     <Route path="/login" element={<Login/>}/>
                     <Route path="/registro" element={<Registro/>}/>
-                    <Route path="/juegos/addJuego" element={<NuevoJuego/>}/>
-                    <Route path="/juegos/editar/:id" element={<EditarJuego/>}/>
-                    <Route path="/usuarios" element={<ListaUsuarios/>}/>
-                    <Route path="/usuarios/editar/:id" element={<EditarUsuario/>}/>
-                    <Route path="*" element={<NotFound/>} />
+
+                    {/* Privadas (solo admin) */}
+                    <Route path="/" element={<Navigate to="/inicio"/>}/>
+                    <Route path="/inicio" element={
+                        <RutaPrivada><Inicio/></RutaPrivada>
+                    }/>
+                    <Route path="/juegos" element={
+                        <RutaPrivada><ListaJuegos/></RutaPrivada>
+                    }/>
+                    <Route path="/juegos/addJuego" element={
+                        <RutaPrivada><NuevoJuego/></RutaPrivada>
+                    }/>
+                    <Route path="/juegos/editar/:id" element={
+                        <RutaPrivada><EditarJuego/></RutaPrivada>
+                    }/>
+                    <Route path="/usuarios" element={
+                        <RutaPrivada><ListaUsuarios/></RutaPrivada>
+                    }/>
+                    <Route path="/usuarios/editar/:id" element={
+                        <RutaPrivada><EditarUsuario/></RutaPrivada>
+                    }/>
+
+                    <Route path="*" element={<NotFound/>}/>
                 </Routes>
             </Contenido>
             <Footer/>
         </Pagina>
-    )
+    );
 }
 
 export default App

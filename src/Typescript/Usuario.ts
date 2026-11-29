@@ -14,3 +14,10 @@ export type CrearUsuario = {
     edad: number;
     pais: string;
 };
+
+export interface RespuestaUsuarios {
+    count: number;
+    next: string | null;
+    previous: string | null;
+    results: Usuario[];
+}

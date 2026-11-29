@@ -10,7 +10,6 @@ export interface Videojuego {
     stock: number;
 }
 
-//Habia paginacion y daba error con los datos
 export interface RespuestaJuegos {
     count: number;
     next: string | null;
