@@ -5,13 +5,16 @@ import {ThemeProvider} from "@emotion/react";
 
 import App from './App.tsx'
 import {theme} from "./theme/theme.ts";
+import {AuthProvider} from "./context/AuthContext.tsx";
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <BrowserRouter>
-            <ThemeProvider theme={theme}>
-                <App/>
-            </ThemeProvider>
+            <AuthProvider>
+                <ThemeProvider theme={theme}>
+                    <App/>
+                </ThemeProvider>
+            </AuthProvider>
         </BrowserRouter>
-</StrictMode>,
+    </StrictMode>,
 )

@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import {authHeaders} from "../utils/auth.ts";
 
 export function useGet<T>(url: string) {
     const [data, setData] = useState<T | null>(null);
@@ -13,7 +14,10 @@ export function useGet<T>(url: string) {
 
         async function cargar() {
             try {
-                const res = await fetch(url, {signal: controller.signal});
+                const res = await fetch(url, {
+                    signal: controller.signal,
+                    headers: authHeaders(),
+                });
                 if (!res.ok) {
                     const texto = await res.text();
                     throw new Error(`HTTP ${res.status}: ${texto}`);

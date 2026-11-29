@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState} from "react";
+import {authHeaders} from "../utils/auth.ts";
 
 export function usePut<Respuesta, Cuerpo>(url: string) {
     const [data, setData] = useState<Respuesta | null>(null);
@@ -22,7 +23,7 @@ export function usePut<Respuesta, Cuerpo>(url: string) {
         try {
             const res = await fetch(url, {
                 method: "PUT",
-                headers: {"Content-Type": "application/json"},
+                headers: authHeaders({"Content-Type": "application/json"}),
                 body: JSON.stringify(body),
                 signal: controller.signal,
             });

@@ -1,21 +1,22 @@
 import styled from "@emotion/styled";
 import logo from "../../assets/logo.png";
-import { Link } from "react-router";
-import { Boton } from "../ui/Boton.tsx";
+import {Link, useNavigate} from "react-router";
+import {Boton, BotonRojo} from "../ui/Boton.tsx";
+import {useAuth} from "../../context/AuthContext.tsx";
 
 const ContenedorNav = styled.nav`
     display: flex;
     justify-content: space-between;
-    padding: ${({ theme }) => theme.espaciado.xl};
+    padding: ${({theme}) => theme.espaciado.xl};
     align-items: center;
-    background-color: ${({ theme }) => theme.color.blanco};
-    box-shadow: ${({ theme }) => theme.sombras.nav};
+    background-color: ${({theme}) => theme.color.blanco};
+    box-shadow: ${({theme}) => theme.sombras.nav};
 `;
 
 const ContenedorDerecha = styled.div`
     display: flex;
     align-items: center;
-    gap: ${({ theme }) => theme.espaciado.xl};
+    gap: ${({theme}) => theme.espaciado.xl};
 `;
 
 const Links = styled.ul`
@@ -28,10 +29,10 @@ const Links = styled.ul`
 const Enlace = styled(Link)`
     text-decoration: none;
     margin: 10px;
-    color: ${({ theme }) => theme.color.textoGris};
+    color: ${({theme}) => theme.color.textoGris};
 
     &:hover {
-        color: ${({ theme }) => theme.color.azul};
+        color: ${({theme}) => theme.color.azul};
     }
 `;
 
@@ -46,20 +47,39 @@ const BotonLogin = styled(Boton)`
     font-size: 16px;
 `;
 
+const BotonLogout = styled(BotonRojo)`
+    width: 100px;
+    font-size: 16px;
+`;
+
 const Marca = styled(Link)`
     display: flex;
     align-items: center;
-    gap: ${({ theme }) => theme.espaciado.md};
+    gap: ${({theme}) => theme.espaciado.md};
     text-decoration: none;
 `;
 
 const NombreMarca = styled.span`
     font-size: 22px;
     font-weight: bold;
-    color: ${({ theme }) => theme.color.azulSecundario};
+    color: ${({theme}) => theme.color.azulSecundario};
+`;
+
+const Nombre = styled.span`
+    font-size: 15px;
+    font-weight: bold;
+    color: ${({theme}) => theme.color.azul};
 `;
 
 function Navbar() {
+    const {isAuthenticated: esAutenticado, usuario, logout} = useAuth();
+    const navigate = useNavigate();
+
+    function handleLogout() {
+        logout();
+        navigate("/login");
+    }
+
     return (
         <ContenedorNav>
             <Marca to="/inicio">
@@ -73,9 +93,18 @@ function Navbar() {
                     <li><Enlace to="/usuarios">Usuarios</Enlace></li>
                 </Links>
 
-                <Enlace to="/login">
-                    <BotonLogin>Login</BotonLogin>
-                </Enlace>
+                {esAutenticado ? (
+                    <>
+                        <Nombre>{usuario?.nombre ?? "usuario"}</Nombre>
+                        <BotonLogout type="button" onClick={handleLogout}>
+                            Logout
+                        </BotonLogout>
+                    </>
+                ) : (
+                    <Enlace to="/login">
+                        <BotonLogin>Login</BotonLogin>
+                    </Enlace>
+                )}
             </ContenedorDerecha>
         </ContenedorNav>
     );

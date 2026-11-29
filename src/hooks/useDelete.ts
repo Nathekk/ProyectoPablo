@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState} from "react";
+import {authHeaders} from "../utils/auth.ts";
 
 export function useDelete(url: string) {
     const [isLoading, setIsLoading] = useState(false);
@@ -20,6 +21,7 @@ export function useDelete(url: string) {
         try {
             const res = await fetch(url, {
                 method: "DELETE",
+                headers: authHeaders(),
                 signal: controller.signal,
             });
             if (!res.ok) {

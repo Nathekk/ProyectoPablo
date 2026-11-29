@@ -64,7 +64,7 @@ function ListaUsuarios() {
                                 <th>Email</th>
                                 <th>Edad</th>
                                 <th>País</th>
-                                <th>Fecha nacimiento</th>
+                                <th>Rol</th>
                                 <th>Acciones</th>
                             </FilaTabla>
                             </thead>
@@ -75,7 +75,7 @@ function ListaUsuarios() {
                                     <td>{usuario.email}</td>
                                     <td>{usuario.edad}</td>
                                     <td>{usuario.pais}</td>
-                                    <td>{usuario.fechaNacimiento}</td>
+                                    <td>{usuario.rol}</td>
                                     <td>
                                         <Acciones>
                                             <BotonAccion type="button"
