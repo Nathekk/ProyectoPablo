@@ -10,6 +10,7 @@ import ListaUsuarios from "./components/ListaUsuarios.tsx";
 import NuevoJuego from "./pages/NuevoJuego.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import EditarJuego from "./pages/EditarJuego.tsx";
+import EditarUsuario from "./pages/EditarUsuario.tsx";
 
 const Pagina = styled.div`
     background-color: ${({theme}) => theme.color.fondo};
@@ -38,6 +39,7 @@ function App() {
                     <Route path="/juegos/addJuego" element={<NuevoJuego/>}/>
                     <Route path="/juegos/editar/:id" element={<EditarJuego/>}/>
                     <Route path="/usuarios" element={<ListaUsuarios/>}/>
+                    <Route path="/usuarios/editar/:id" element={<EditarUsuario/>}/>
                     <Route path="*" element={<NotFound/>} />
                 </Routes>
             </Contenido>
