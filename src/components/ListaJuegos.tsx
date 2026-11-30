@@ -7,9 +7,11 @@ import Cargando from "./layout/Cargando.tsx";
 import Paginacion from "./Paginacion.tsx";
 import {Boton} from "./ui/Boton.tsx";
 import {Campo} from "./ui/Campo.tsx";
+import {Enunciado} from "./ui/Texto.tsx";
 import {Centrado} from "./ui/Contenedor.tsx";
 import {Tabla, FilaTabla, Acciones} from "./ui/Tabla.tsx";
 import EliminarJuego from "./EliminarJuego.tsx";
+import {useDebounce} from "../hooks/useDebounce.ts";
 
 const BotonAccion = styled(Boton)`
     width: 30%;
@@ -40,16 +42,22 @@ const Buscador = styled(Campo)`
     box-sizing: border-box;
 `;
 
+const Mostrando = styled(Enunciado)`
+    text-align: center;
+    margin: ${({theme}) => theme.espaciado.md};
+`;
+
 const URL_MONGO = "http://localhost:3000";
 
 function ListaJuegos() {
     const navigate = useNavigate();
     const [busqueda, setBusqueda] = useState("");
+    const busquedaDebounced = useDebounce(busqueda, 400);
     const [paginaUrl, setPaginaUrl] = useState<string | null>(null);
     const [pagina, setPagina] = useState(1);
-
     const [recarga, setRecarga] = useState(0);
-    const urlInicial = `${URL_MONGO}/juegos/?q=${encodeURIComponent(busqueda.trim())}&r=${recarga}`;
+
+    const urlInicial = `${URL_MONGO}/juegos/?q=${encodeURIComponent(busquedaDebounced.trim())}&r=${recarga}`;
     const {data, isLoading, error} = useGet<RespuestaJuegos>(paginaUrl ?? urlInicial);
 
 
@@ -63,6 +71,7 @@ function ListaJuegos() {
         setPaginaUrl(null);
         setPagina(1);
     };
+
     return (
         <>
             <Enlace to="/juegos/addJuego">
@@ -76,47 +85,58 @@ function ListaJuegos() {
                 <p>Error: {error}</p>
             ) : (
                 <>
+                    <Mostrando>
+                        Mostrando {data?.results.length} de {data?.count} videojuegos
+                    </Mostrando>
                     <Centrado>
-                        <Tabla>
-                            <thead>
-                            <FilaTabla>
-                                <th>Título</th>
-                                <th>Género</th>
-                                <th>Plataformas</th>
-                                <th>Precio</th>
-                                <th>Puntuación</th>
-                                <th>Acciones</th>
-                            </FilaTabla>
-                            </thead>
-                            <tbody>
-                            {data?.results.map((juego) => (
-                                <FilaTabla key={juego.id}>
-                                    <td>{juego.titulo}</td>
-                                    <td>{juego.genero}</td>
-                                    <td>{juego.plataformas.join(", ")}</td>
-                                    <td>{juego.precio} €</td>
-                                    <td>{juego.puntuacion}</td>
-                                    <td>
-                                        <Acciones>
-                                            <BotonAccion type="button"
-                                                         onClick={() => navigate(`/juegos/editar/${juego.id}`)}>
-                                                Editar
-                                            </BotonAccion>
-                                            <EliminarJuego idJuego={juego.id} onEliminado={() => {
-                                                setPaginaUrl(null);
-                                                setPagina(1);
-                                                setRecarga(recarga + 1);
-                                            }}
-                                            />
-                                        </Acciones>
-                                    </td>
+                        {data?.results.length === 0 ? (
+                            <p>
+                                {busquedaDebounced.trim() !== ""
+                                    ? "No se encontraron videojuegos con esa búsqueda."
+                                    : "No hay videojuegos registrados."}
+                            </p>
+                        ) : (
+                            <Tabla>
+                                <thead>
+                                <FilaTabla>
+                                    <th>Título</th>
+                                    <th>Género</th>
+                                    <th>Plataformas</th>
+                                    <th>Precio</th>
+                                    <th>Puntuación</th>
+                                    <th>Acciones</th>
                                 </FilaTabla>
-                            ))}
-                            </tbody>
-                        </Tabla>
+                                </thead>
+                                <tbody>
+                                {data?.results.map((juego) => (
+                                    <FilaTabla key={juego.id}>
+                                        <td>{juego.titulo}</td>
+                                        <td>{juego.genero}</td>
+                                        <td>{juego.plataformas.join(", ")}</td>
+                                        <td>{juego.precio} €</td>
+                                        <td>{juego.puntuacion}</td>
+                                        <td>
+                                            <Acciones>
+                                                <BotonAccion type="button"
+                                                             onClick={() => navigate(`/juegos/editar/${juego.id}`)}>
+                                                    Editar
+                                                </BotonAccion>
+                                                <EliminarJuego idJuego={juego.id} onEliminado={() => {
+                                                    setPaginaUrl(null);
+                                                    setPagina(1);
+                                                    setRecarga(recarga + 1);
+                                                }}
+                                                />
+                                            </Acciones>
+                                        </td>
+                                    </FilaTabla>
+                                ))}
+                                </tbody>
+                            </Tabla>
+                        )}
                     </Centrado>
 
-                    {data && (
+                    {data && data.results.length > 0 && (
                         <Paginacion pagina={pagina} anterior={data.previous} siguiente={data.next}
                                     onCambiar={Pagina}/>
                     )}

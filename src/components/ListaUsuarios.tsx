@@ -7,9 +7,11 @@ import Cargando from "./layout/Cargando.tsx";
 import Paginacion from "./Paginacion.tsx";
 import {Boton} from "./ui/Boton.tsx";
 import {Campo} from "./ui/Campo.tsx";
+import {Enunciado} from "./ui/Texto.tsx";
 import {Centrado} from "./ui/Contenedor.tsx";
 import {Tabla, FilaTabla, Acciones} from "./ui/Tabla.tsx";
 import EliminarUsuario from "./EliminarUsuario.tsx";
+import {useDebounce} from "../hooks/useDebounce.ts";
 
 const BotonAccion = styled(Boton)`
     width: 30%;
@@ -25,16 +27,23 @@ const Buscador = styled(Campo)`
     margin-left: 50px;
 `;
 
+const Mostrando = styled(Enunciado)`
+    text-align: center;
+    margin: ${({theme}) => theme.espaciado.md};
+`
+
 const URL_MONGO = "http://localhost:3000";
 
 function ListaUsuarios() {
     const navigate = useNavigate();
     const [busqueda, setBusqueda] = useState("");
+    const busquedaDebounced = useDebounce(busqueda, 400);
+
     const [paginaUrl, setPaginaUrl] = useState<string | null>(null);
     const [pagina, setPagina] = useState(1);
 
     const [recarga, setRecarga] = useState(0);
-    const urlInicial = `${URL_MONGO}/usuarios/?q=${encodeURIComponent(busqueda.trim())}&r=${recarga}`;
+    const urlInicial = `${URL_MONGO}/usuarios/?q=${encodeURIComponent(busquedaDebounced.trim())}&r=${recarga}`;
     const {data, isLoading, error} = useGet<RespuestaUsuarios>(paginaUrl ?? urlInicial);
 
     const Pagina = (url: string, nuevaPagina: number) => {
@@ -58,47 +67,58 @@ function ListaUsuarios() {
                 <p>Error: {error}</p>
             ) : (
                 <>
+                    <Mostrando>
+                        Mostrando {data?.results.length} de {data?.count} usuarios
+                    </Mostrando>
                     <Centrado>
-                        <Tabla>
-                            <thead>
-                            <FilaTabla>
-                                <th>Nombre</th>
-                                <th>Email</th>
-                                <th>Edad</th>
-                                <th>País</th>
-                                <th>Rol</th>
-                                <th>Acciones</th>
-                            </FilaTabla>
-                            </thead>
-                            <tbody>
-                            {data?.results.map((usuario) => (
-                                <FilaTabla key={usuario.id}>
-                                    <td>{usuario.nombre}</td>
-                                    <td>{usuario.email}</td>
-                                    <td>{usuario.edad}</td>
-                                    <td>{usuario.pais}</td>
-                                    <td>{usuario.rol}</td>
-                                    <td>
-                                        <Acciones>
-                                            <BotonAccion type="button"
-                                                         onClick={() => navigate(`/usuarios/editar/${usuario.id}`)}>
-                                                Editar
-                                            </BotonAccion>
-                                            <EliminarUsuario idUsuario={usuario.id} onEliminado={() => {
-                                                setPaginaUrl(null);
-                                                setPagina(1);
-                                                setRecarga(recarga + 1);
-                                            }}
-                                            />
-                                        </Acciones>
-                                    </td>
+                        {data?.results.length === 0 ? (
+                            <p>
+                                {busquedaDebounced.trim() !== ""
+                                    ? "No se encontraron usuarios con esa búsqueda."
+                                    : "No hay usuarios registrados."}
+                            </p>
+                        ) : (
+                            <Tabla>
+                                <thead>
+                                <FilaTabla>
+                                    <th>Nombre</th>
+                                    <th>Email</th>
+                                    <th>Edad</th>
+                                    <th>País</th>
+                                    <th>Rol</th>
+                                    <th>Acciones</th>
                                 </FilaTabla>
-                            ))}
-                            </tbody>
-                        </Tabla>
+                                </thead>
+                                <tbody>
+                                {data?.results.map((usuario) => (
+                                    <FilaTabla key={usuario.id}>
+                                        <td>{usuario.nombre}</td>
+                                        <td>{usuario.email}</td>
+                                        <td>{usuario.edad}</td>
+                                        <td>{usuario.pais}</td>
+                                        <td>{usuario.rol}</td>
+                                        <td>
+                                            <Acciones>
+                                                <BotonAccion type="button"
+                                                             onClick={() => navigate(`/usuarios/editar/${usuario.id}`)}>
+                                                    Editar
+                                                </BotonAccion>
+                                                <EliminarUsuario idUsuario={usuario.id} onEliminado={() => {
+                                                    setPaginaUrl(null);
+                                                    setPagina(1);
+                                                    setRecarga(recarga + 1);
+                                                }}
+                                                />
+                                            </Acciones>
+                                        </td>
+                                    </FilaTabla>
+                                ))}
+                                </tbody>
+                            </Tabla>
+                        )}
                     </Centrado>
 
-                    {data && (
+                    {data && data.results.length > 0 && (
                         <Paginacion pagina={pagina} anterior={data.previous} siguiente={data.next}
                                     onCambiar={Pagina}/>
                     )}
