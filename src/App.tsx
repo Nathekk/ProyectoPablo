@@ -33,33 +33,21 @@ function App() {
             <Navbar/>
             <Contenido>
                 <Routes>
-                    {/* Públicas */}
+                    {/*pulico*/}
                     <Route path="/login" element={<Login/>}/>
                     <Route path="/registro" element={<Registro/>}/>
-
-                    {/* Privadas (solo admin) */}
                     <Route path="/" element={<Navigate to="/inicio"/>}/>
-                    <Route path="/inicio" element={
-                        <RutaPrivada><Inicio/></RutaPrivada>
-                    }/>
-                    <Route path="/juegos" element={
-                        <RutaPrivada><ListaJuegos/></RutaPrivada>
-                    }/>
-                    <Route path="/juegos/addJuego" element={
-                        <RutaPrivada><NuevoJuego/></RutaPrivada>
-                    }/>
-                    <Route path="/juegos/editar/:id" element={
-                        <RutaPrivada><EditarJuego/></RutaPrivada>
-                    }/>
-                    <Route path="/usuarios" element={
-                        <RutaPrivada><ListaUsuarios/></RutaPrivada>
-                    }/>
-                    <Route path="/usuarios/editar/:id" element={
-                        <RutaPrivada><EditarUsuario/></RutaPrivada>
-                    }/>
-                    <Route path="/perfil" element={
-                        <RutaPrivada soloAdmin={false}><Perfil/></RutaPrivada>
-                    }/>
+
+                    {/*privado*/}
+                    <Route path="/inicio" element={<RutaPrivada><Inicio/></RutaPrivada>}/>
+                    <Route path="/juegos" element={<RutaPrivada><ListaJuegos/></RutaPrivada>}/>
+                    <Route path="/perfil" element={<RutaPrivada><Perfil/></RutaPrivada>}/>
+
+                    {/*solo admin*/}
+                    <Route path="/juegos/addJuego" element={<RutaPrivada><NuevoJuego/></RutaPrivada>}/>
+                    <Route path="/juegos/editar/:id" element={<RutaPrivada><EditarJuego/></RutaPrivada>}/>
+                    <Route path="/usuarios" element={<RutaPrivada><ListaUsuarios/></RutaPrivada>}/>
+                    <Route path="/usuarios/editar/:id" element={<RutaPrivada><EditarUsuario/></RutaPrivada>}/>
 
                     <Route path="*" element={<NotFound/>}/>
                 </Routes>

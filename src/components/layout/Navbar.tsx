@@ -95,17 +95,15 @@ function Navbar() {
                 <NombreMarca>GameAdmin</NombreMarca>
             </Marca>
             <ContenedorDerecha>
-                {esAdmin && (
+                {esAutenticado && (
                     <Links>
                         <li><Enlace to="/inicio">Inicio</Enlace></li>
                         <li><Enlace to="/juegos">Videojuegos</Enlace></li>
-                        <li><Enlace to="/usuarios">Usuarios</Enlace></li>
-
-
+                        {esAdmin && <li><Enlace to="/usuarios">Usuarios</Enlace></li>}
                     </Links>
                 )}
 
-                {esAdmin ? (
+                {esAutenticado ? (
                     <>
                         <GrupoUsuario>
                             <Enlace to="/perfil">

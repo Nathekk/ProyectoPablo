@@ -12,6 +12,7 @@ import {Centrado} from "./ui/Contenedor.tsx";
 import {Tabla, FilaTabla, Acciones} from "./ui/Tabla.tsx";
 import EliminarJuego from "./EliminarJuego.tsx";
 import {useDebounce} from "../hooks/useDebounce.ts";
+import {useAuth} from "../context/AuthContext.tsx";
 
 const BotonAccion = styled(Boton)`
     width: 30%;
@@ -45,7 +46,8 @@ function ListaJuegos() {
     const [paginaUrl, setPaginaUrl] = useState<string | null>(null);
     const [pagina, setPagina] = useState(1);
     const [recarga, setRecarga] = useState(0);
-
+    const {usuario} = useAuth();
+    const esAdmin = usuario?.rol === "admin";
     const urlInicial = `${URL_MONGO}/juegos/?q=${encodeURIComponent(busquedaDebounced.trim())}&r=${recarga}`;
     const {data, isLoading, error} = useGet<RespuestaJuegos>(paginaUrl ?? urlInicial);
 
@@ -63,9 +65,11 @@ function ListaJuegos() {
 
     return (
         <>
-            <BotonAnadir type="button" onClick={() => navigate("/juegos/addJuego")}>
-                Añadir Juego
-            </BotonAnadir>
+            {esAdmin && (
+                <BotonAnadir type="button" onClick={() => navigate("/juegos/addJuego")}>
+                    Añadir Juego
+                </BotonAnadir>
+            )}
             <Buscador type="text" placeholder="Buscar por título" value={busqueda}
                       onChange={(e) => alBuscar(e.target.value)}/>
             {isLoading ? (
@@ -93,7 +97,7 @@ function ListaJuegos() {
                                     <th>Plataformas</th>
                                     <th>Precio</th>
                                     <th>Puntuación</th>
-                                    <th>Acciones</th>
+                                    {esAdmin && <th>Acciones</th>}
                                 </FilaTabla>
                                 </thead>
                                 <tbody>
@@ -104,20 +108,22 @@ function ListaJuegos() {
                                         <td>{juego.plataformas.join(", ")}</td>
                                         <td>{juego.precio} €</td>
                                         <td>{juego.puntuacion}</td>
-                                        <td>
-                                            <Acciones>
-                                                <BotonAccion type="button"
-                                                             onClick={() => navigate(`/juegos/editar/${juego.id}`)}>
-                                                    Editar
-                                                </BotonAccion>
-                                                <EliminarJuego idJuego={juego.id} onEliminado={() => {
-                                                    setPaginaUrl(null);
-                                                    setPagina(1);
-                                                    setRecarga(recarga + 1);
-                                                }}
-                                                />
-                                            </Acciones>
-                                        </td>
+                                        {esAdmin && (
+                                            <td>
+                                                <Acciones>
+                                                    <BotonAccion type="button"
+                                                                 onClick={() => navigate(`/juegos/editar/${juego.id}`)}>
+                                                        Editar
+                                                    </BotonAccion>
+                                                    <EliminarJuego idJuego={juego.id} onEliminado={() => {
+                                                        setPaginaUrl(null);
+                                                        setPagina(1);
+                                                        setRecarga(recarga + 1);
+                                                    }}
+                                                    />
+                                                </Acciones>
+                                            </td>
+                                        )}
                                     </FilaTabla>
                                 ))}
                                 </tbody>

@@ -8,7 +8,7 @@ interface Props {
     soloAdmin?: boolean;
 }
 
-function RutaPrivada({children, soloAdmin = true}: Props) {
+function RutaPrivada({children, soloAdmin = false}: Props) {
     const {isAuthenticated, isChecking, usuario} = useAuth();
 
     if (isChecking) return <Cargando/>;

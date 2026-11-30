@@ -45,31 +45,23 @@ function Login() {
     const [nombre, setNombre] = useState("");
     const [email, setEmail] = useState("");
     const [contra, setContra] = useState("");
-    const [errorRol, setErrorRol] = useState<string | null>(null);
 
     const {isLoading, error, post} =
         usePost<RespuestaLogin, Credenciales>("http://localhost:3000/auth/login");
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        setErrorRol(null);
 
         const respuesta = await post({nombre, email, contra});
-        if (!respuesta?.token) return;
-
-        //Cambiar, quiero que los no admin al menos vean los videojuegos y su perfil
-        if (respuesta.user.rol !== "admin") {
-            setErrorRol("Acceso restringido: solo administradores pueden entrar.");
-            return;
+        if (respuesta?.token) {
+            login(respuesta.token, {
+                id: respuesta.user._id,
+                nombre: respuesta.user.nombre,
+                email: respuesta.user.email,
+                rol: respuesta.user.rol,
+            });
+            navigate("/inicio");
         }
-
-        login(respuesta.token, {
-            id: respuesta.user._id,
-            nombre: respuesta.user.nombre,
-            email: respuesta.user.email,
-            rol: respuesta.user.rol,
-        });
-        navigate("/inicio");
     }
 
     return (
@@ -89,9 +81,7 @@ function Login() {
                 <Campo type="password" required placeholder="Contraseña"
                        value={contra} onChange={(e) => setContra(e.target.value)}/>
 
-                {(errorRol || error) && (
-                    <MensajeError>{errorRol ?? `Error: ${error}`}</MensajeError>
-                )}
+                {error && <MensajeError>{`Error: ${error}`}</MensajeError>}
 
                 <Boton type="submit" disabled={isLoading}>
                     {isLoading ? "Entrando..." : "Entrar"}

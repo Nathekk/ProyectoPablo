@@ -1,6 +1,7 @@
 import styled from "@emotion/styled";
 import {Link} from "react-router";
 import logo from "../../assets/logo.png";
+import {useAuth} from "../../context/AuthContext.tsx";
 
 const ContenedorFooter = styled.footer`
     background-color: ${({theme}) => theme.color.blanco};
@@ -69,6 +70,9 @@ const Descripcion = styled.p`
 `;
 
 function Footer() {
+    const {usuario} = useAuth();
+    const esAdmin = usuario?.rol === "admin";
+
     return (
         <ContenedorFooter>
             <Marca>
@@ -79,7 +83,7 @@ function Footer() {
             <Enlaces>
                 <EnlaceFooter to="/inicio">Inicio</EnlaceFooter>
                 <EnlaceFooter to="/juegos">Videojuegos</EnlaceFooter>
-                <EnlaceFooter to="/usuarios">Usuarios</EnlaceFooter>
+                {esAdmin && <EnlaceFooter to="/usuarios">Usuarios</EnlaceFooter>}
             </Enlaces>
 
             <Separador/>
