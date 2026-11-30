@@ -12,6 +12,7 @@ import NotFound from "./pages/NotFound.tsx";
 import EditarJuego from "./pages/EditarJuego.tsx";
 import EditarUsuario from "./pages/EditarUsuario.tsx";
 import RutaPrivada from "./components/RutaPrivada.tsx";
+import Perfil from "./pages/Perfil.tsx";
 
 const Pagina = styled.div`
     background-color: ${({theme}) => theme.color.fondo};
@@ -55,6 +56,9 @@ function App() {
                     }/>
                     <Route path="/usuarios/editar/:id" element={
                         <RutaPrivada><EditarUsuario/></RutaPrivada>
+                    }/>
+                    <Route path="/perfil" element={
+                        <RutaPrivada><Perfil/></RutaPrivada>
                     }/>
 
                     <Route path="*" element={<NotFound/>}/>

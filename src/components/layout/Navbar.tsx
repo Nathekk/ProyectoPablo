@@ -71,6 +71,12 @@ const Nombre = styled.span`
     color: ${({theme}) => theme.color.azul};
 `;
 
+const GrupoUsuario = styled.div`
+    display: flex;
+    align-items: center;
+    gap: ${({theme}) => theme.espaciado.md};
+`;
+
 function Navbar() {
     const {isAuthenticated: esAutenticado, usuario, logout} = useAuth();
     const navigate = useNavigate();
@@ -94,13 +100,19 @@ function Navbar() {
                         <li><Enlace to="/inicio">Inicio</Enlace></li>
                         <li><Enlace to="/juegos">Videojuegos</Enlace></li>
                         <li><Enlace to="/usuarios">Usuarios</Enlace></li>
+
+
                     </Links>
                 )}
 
                 {esAdmin ? (
                     <>
-                        <Nombre>{usuario?.nombre}</Nombre>
-                        <BotonLogout type="button" onClick={handleLogout}>Logout</BotonLogout>
+                        <GrupoUsuario>
+                            <Enlace to="/perfil">
+                                <Nombre>{usuario?.nombre}</Nombre>
+                            </Enlace>
+                            <BotonLogout type="button" onClick={handleLogout}>Logout</BotonLogout>
+                        </GrupoUsuario>
                     </>
                 ) : (
                     <Enlace to="/login">
