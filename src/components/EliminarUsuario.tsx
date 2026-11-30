@@ -1,5 +1,7 @@
-import {useDelete} from "../hooks/useDelete.ts";
 import {BotonRojo} from "./ui/Boton.tsx";
+import ModalConfirmacion from "./ui/Modal.tsx";
+import {useDelete} from "../hooks/useDelete.ts";
+import {useState} from "react";
 
 interface Props {
     idUsuario: string;
@@ -8,21 +10,28 @@ interface Props {
 
 function EliminarUsuario({idUsuario, onEliminado}: Props) {
     const {isLoading, error, remove} = useDelete(`http://localhost:3000/usuarios/${idUsuario}`);
+    const [abierto, setAbierto] = useState(false);
 
     async function handleEliminar() {
-        //MEJORAR, quiero hacerlo un modal
-        if (!window.confirm("vas a eliminar este usuario, uuu sure?")) return;
-
         const ok = await remove();
-        if (ok) onEliminado();
+        if (ok) {
+            setAbierto(false);
+            onEliminado();
+        }
     }
 
     return (
         <>
-            <BotonRojo type="button" onClick={handleEliminar} disabled={isLoading}>
+            <BotonRojo type="button" onClick={() => setAbierto(true)} disabled={isLoading}>
                 {isLoading ? "Eliminando..." : "Eliminar"}
             </BotonRojo>
-            {error && <>Error: {error}</>}
+            {abierto && (
+                <ModalConfirmacion titulo="Eliminar usuario"
+                                   mensaje="¿Segurooo que quieres eliminar este usuario?"
+                                   onConfirmar={handleEliminar} onCancelar={() => setAbierto(false)}
+                                   isLoading={isLoading} error={error}
+                />
+            )}
         </>
     );
 }
