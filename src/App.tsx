@@ -58,7 +58,7 @@ function App() {
                         <RutaPrivada><EditarUsuario/></RutaPrivada>
                     }/>
                     <Route path="/perfil" element={
-                        <RutaPrivada><Perfil/></RutaPrivada>
+                        <RutaPrivada soloAdmin={false}><Perfil/></RutaPrivada>
                     }/>
 
                     <Route path="*" element={<NotFound/>}/>

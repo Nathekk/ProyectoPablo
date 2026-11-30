@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import {Link, useNavigate} from 'react-router';
+import {useNavigate} from 'react-router';
 import type {RespuestaJuegos} from "../Typescript/Videojuego.ts";
 import {useGet} from "../hooks/useGet.ts"
 import {useState} from "react";
@@ -17,19 +17,8 @@ const BotonAccion = styled(Boton)`
     width: 30%;
 `;
 
-const Enlace = styled(Link)`
-    text-decoration: none;
-    margin: 10px;
-    color: ${({theme}) => theme.color.textoGris};
-
-    &:hover {
-        color: ${({theme}) => theme.color.azul};
-    }
-`;
-
 const BotonAnadir = styled(Boton)`
-    margin-top: ${({theme}) => theme.espaciado.xl};
-    margin-left: 50px;
+    margin: ${({theme}) => theme.espaciado.xl};
     width: 200px;
     font-size: 16px;
 `;
@@ -74,9 +63,9 @@ function ListaJuegos() {
 
     return (
         <>
-            <Enlace to="/juegos/addJuego">
-                <BotonAnadir>Añadir Juego</BotonAnadir>
-            </Enlace>
+            <BotonAnadir type="button" onClick={() => navigate("/juegos/addJuego")}>
+                Añadir Juego
+            </BotonAnadir>
             <Buscador type="text" placeholder="Buscar por título" value={busqueda}
                       onChange={(e) => alBuscar(e.target.value)}/>
             {isLoading ? (

@@ -50,7 +50,7 @@ function Header() {
                 <p>Gestiona juegos y usuarios</p>
                 <Botones>
                     <BotonVerJuegos to="/juegos">Ver videojuegos</BotonVerJuegos>
-                    <BotonLogin to="/login">Iniciar sesión</BotonLogin>
+                    <BotonLogin to="/perfil">Mi perfil</BotonLogin>
                 </Botones>
             </Seccion>
         </Centrado>
