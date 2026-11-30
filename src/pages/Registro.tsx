@@ -1,10 +1,12 @@
 import styled from "@emotion/styled";
-import {Link} from "react-router";
+import {Link, useNavigate} from "react-router";
+import {useState, type FormEvent} from "react";
 import {Centrado} from "../components/ui/Contenedor.tsx";
 import {TarjetaFormulario} from "../components/ui/Tarjeta.tsx";
 import {Campo} from "../components/ui/Campo.tsx";
 import {Boton} from "../components/ui/Boton.tsx";
-import {Titulo, Enunciado} from "../components/ui/Texto.tsx";
+import {Titulo, Enunciado, MensajeError} from "../components/ui/Texto.tsx";
+import {usePost} from "../hooks/usePost.ts";
 
 const EnlaceLogin = styled.p`
     text-align: center;
@@ -17,25 +19,79 @@ const EnlaceLogin = styled.p`
     }
 `;
 
+interface DatosRegistro {
+    nombre: string;
+    email: string;
+    contra: string;
+}
+
+interface RespuestaRegistro {
+    msg: string;
+    user: {
+        _id: string;
+        nombre: string;
+        email: string;
+        rol: string;
+        activo: boolean;
+    };
+}
+
 function Registro() {
+    const navigate = useNavigate();
+
+    const [nombre, setNombre] = useState("");
+    const [email, setEmail] = useState("");
+    const [contra, setContra] = useState("");
+    const [contra2, setContra2] = useState("");
+    const [errorLocal, setErrorLocal] = useState<string | null>(null);
+
+    const {isLoading, error, post} = usePost<RespuestaRegistro, DatosRegistro>(
+        "http://localhost:3000/auth/registrar"
+    );
+
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        setErrorLocal(null);
+
+        if (contra !== contra2) {
+            setErrorLocal("Las contraseñas no coinciden");
+            return;
+        }
+
+        const respuesta = await post({nombre, email, contra});
+        if (respuesta) {
+            navigate("/login");
+        }
+    }
+
     return (
         <Centrado>
-            <TarjetaFormulario>
+            <TarjetaFormulario onSubmit={handleSubmit}>
                 <Titulo>Registrarse</Titulo>
 
                 <Enunciado>Nombre de usuario</Enunciado>
-                <Campo type="text" placeholder="Tu nombre"/>
+                <Campo type="text" required placeholder="Tu nombre"
+                       value={nombre} onChange={(e) => setNombre(e.target.value)}/>
 
                 <Enunciado>Correo electrónico</Enunciado>
-                <Campo type="email" placeholder="usuario@gmail.com"/>
+                <Campo type="email" required placeholder="usuario@gmail.com"
+                       value={email} onChange={(e) => setEmail(e.target.value)}/>
 
                 <Enunciado>Contraseña</Enunciado>
-                <Campo type="password" placeholder="Contraseña"/>
+                <Campo type="password" required placeholder="Contraseña"
+                       value={contra} onChange={(e) => setContra(e.target.value)}/>
 
                 <Enunciado>Repetir contraseña</Enunciado>
-                <Campo type="password" placeholder="Repite la contraseña"/>
+                <Campo type="password" required placeholder="Repite la contraseña"
+                       value={contra2} onChange={(e) => setContra2(e.target.value)}/>
 
-                <Boton type="submit">Crear cuenta</Boton>
+                {(errorLocal || error) && (
+                    <MensajeError>{errorLocal ?? `Error: ${error}`}</MensajeError>
+                )}
+
+                <Boton type="submit" disabled={isLoading}>
+                    {isLoading ? "Creando cuenta..." : "Crear cuenta"}
+                </Boton>
 
                 <EnlaceLogin>
                     ¿Ya tienes cuenta?<Link to="/login">Inicia sesión</Link>

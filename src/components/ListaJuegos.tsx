@@ -28,7 +28,7 @@ const Buscador = styled(Campo)`
     width: 600px;
     border-radius: ${({theme}) => theme.radius.lg};
     padding: ${({theme}) => theme.espaciado.sm};
-    margin-bottom: ${({theme}) => theme.espaciado.sm};
+    margin: ${({theme}) => theme.espaciado.xl};
     box-sizing: border-box;
 `;
 

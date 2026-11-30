@@ -72,6 +72,8 @@ const Descripcion = styled.p`
 function Footer() {
     const {usuario} = useAuth();
     const esAdmin = usuario?.rol === "admin";
+    const {isAuthenticated: esAutenticado} = useAuth();
+
 
     return (
         <ContenedorFooter>
@@ -79,12 +81,13 @@ function Footer() {
                 <Logo src={logo} alt="Logo de mi proyecto"/>
                 <NombreMarca>GameAdmin</NombreMarca>
             </Marca>
-
-            <Enlaces>
-                <EnlaceFooter to="/inicio">Inicio</EnlaceFooter>
-                <EnlaceFooter to="/juegos">Videojuegos</EnlaceFooter>
-                {esAdmin && <EnlaceFooter to="/usuarios">Usuarios</EnlaceFooter>}
-            </Enlaces>
+            {esAutenticado && (
+                <Enlaces>
+                    <EnlaceFooter to="/inicio">Inicio</EnlaceFooter>
+                    <EnlaceFooter to="/juegos">Videojuegos</EnlaceFooter>
+                    {esAdmin && <EnlaceFooter to="/usuarios">Usuarios</EnlaceFooter>}
+                </Enlaces>
+            )}
 
             <Separador/>
 
