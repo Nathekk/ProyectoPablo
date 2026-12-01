@@ -3,6 +3,7 @@ import type {RespuestaJuegos} from "../../Typescript/Videojuego.ts";
 import styled from "@emotion/styled";
 import Cargando from "./Cargando.tsx";
 import {Tarjeta} from "../ui/Tarjeta.tsx";
+import {API_URL} from "../../utils/api.ts";
 
 const TarjetaContador = styled(Tarjeta)`
     width: 300px;
@@ -22,7 +23,7 @@ const Texto = styled.p`
 
 function ContadorJuegos() {
     const {data, isLoading, error} =
-        useGet<RespuestaJuegos>("http://localhost:3000/juegos/");
+        useGet<RespuestaJuegos>(API_URL + "/juegos/");
 
     if (isLoading) return <Cargando/>;
     if (error) return <p>Error: {error}</p>;

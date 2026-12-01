@@ -3,6 +3,7 @@ import type {RespuestaUsuarios} from "../../Typescript/Usuario.ts";
 import styled from "@emotion/styled";
 import Cargando from "./Cargando.tsx";
 import {Tarjeta} from "../ui/Tarjeta.tsx";
+import {API_URL} from "../../utils/api.ts";
 
 const TarjetaContador = styled(Tarjeta)`
     width: 300px;
@@ -22,7 +23,7 @@ const Texto = styled.p`
 
 function ContadorUsuarios() {
     const {data, isLoading, error} =
-        useGet<RespuestaUsuarios>("http://localhost:3000/usuarios/");
+        useGet<RespuestaUsuarios>(API_URL + "/usuarios/");
 
     if (isLoading) return <Cargando/>;
     if (error) return <p>Error: {error}</p>;

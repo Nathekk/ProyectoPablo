@@ -7,6 +7,7 @@ import {Centrado} from "../components/ui/Contenedor.tsx";
 import {Tarjeta} from "../components/ui/Tarjeta.tsx";
 import styled from "@emotion/styled";
 import {Boton} from "../components/ui/Boton.tsx";
+import {API_URL} from "../utils/api.ts";
 
 const InfoCaja = styled.div`
     background-color: ${({theme}) => theme.color.fondo};
@@ -37,7 +38,7 @@ function PerfilJuego() {
 
     //cargar el juego get
     const {data: juego, isLoading: loadingGet, error: errorGet} =
-        useGet<Videojuego>(`http://localhost:3000/juegos/${id}/`);
+        useGet<Videojuego>(API_URL + `/juegos/${id}/`);
 
     if (loadingGet) return <Cargando/>;
     if (errorGet) return <p>Error: {errorGet}</p>;

@@ -2,6 +2,7 @@ import {useState} from "react";
 import {useDelete} from "../hooks/useDelete.ts";
 import {BotonRojo} from "./ui/Boton.tsx";
 import ModalConfirmacion from "./ui/Modal.tsx";
+import {API_URL} from "../utils/api.ts";
 
 interface Props {
     idJuego: string;
@@ -9,7 +10,7 @@ interface Props {
 }
 
 function EliminarJuego({idJuego, onEliminado}: Props) {
-    const {isLoading, error, remove} = useDelete(`http://localhost:3000/juegos/${idJuego}`);
+    const {isLoading, error, remove} = useDelete(API_URL + `/juegos/${idJuego}`);
     const [abierto, setAbierto] = useState(false);
 
     async function handleConfirmar() {

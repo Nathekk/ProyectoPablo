@@ -13,8 +13,8 @@ export type CrearUsuario = {
     email: string;
     edad: number;
     pais: string;
+    contra?: string;
 };
-
 export interface RespuestaUsuarios {
     count: number;
     next: string | null;

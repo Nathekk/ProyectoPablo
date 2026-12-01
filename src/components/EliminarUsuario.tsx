@@ -2,6 +2,7 @@ import {BotonRojo} from "./ui/Boton.tsx";
 import ModalConfirmacion from "./ui/Modal.tsx";
 import {useDelete} from "../hooks/useDelete.ts";
 import {useState} from "react";
+import {API_URL} from "../utils/api.ts";
 
 interface Props {
     idUsuario: string;
@@ -9,7 +10,7 @@ interface Props {
 }
 
 function EliminarUsuario({idUsuario, onEliminado}: Props) {
-    const {isLoading, error, remove} = useDelete(`http://localhost:3000/usuarios/${idUsuario}`);
+    const {isLoading, error, remove} = useDelete(API_URL + `/usuarios/${idUsuario}`);
     const [abierto, setAbierto] = useState(false);
 
     async function handleEliminar() {

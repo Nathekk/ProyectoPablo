@@ -7,6 +7,7 @@ import {Campo} from "../components/ui/Campo.tsx";
 import {Boton} from "../components/ui/Boton.tsx";
 import {Titulo, Enunciado, MensajeError} from "../components/ui/Texto.tsx";
 import {usePost} from "../hooks/usePost.ts";
+import {API_URL} from "../utils/api.ts";
 
 const EnlaceLogin = styled.p`
     text-align: center;
@@ -46,7 +47,7 @@ function Registro() {
     const [errorLocal, setErrorLocal] = useState<string | null>(null);
 
     const {isLoading, error, post} = usePost<RespuestaRegistro, DatosRegistro>(
-        "http://localhost:3000/auth/registrar"
+        API_URL + "/auth/registrar"
     );
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {

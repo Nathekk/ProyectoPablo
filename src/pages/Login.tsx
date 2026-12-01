@@ -8,6 +8,7 @@ import {Boton} from "../components/ui/Boton.tsx";
 import {Titulo, Enunciado, MensajeError} from "../components/ui/Texto.tsx";
 import {usePost} from "../hooks/usePost.ts";
 import {useAuth} from "../context/AuthContext.tsx";
+import {API_URL} from "../utils/api.ts";
 
 const EnlaceRegistro = styled.p`
     text-align: center;
@@ -47,7 +48,7 @@ function Login() {
     const [contra, setContra] = useState("");
 
     const {isLoading, error, post} =
-        usePost<RespuestaLogin, Credenciales>("http://localhost:3000/auth/login");
+        usePost<RespuestaLogin, Credenciales>(API_URL +"/auth/login");
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();

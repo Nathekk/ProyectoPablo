@@ -66,16 +66,24 @@ function FormularioUsuario({usuarioObtenido, onGuardar, isLoading = false, error
     const [email, setEmail] = useState(usuarioObtenido?.email ?? "");
     const [edad, setEdad] = useState(usuarioObtenido?.edad?.toString() ?? "");
     const [pais, setPais] = useState(usuarioObtenido?.pais ?? "");
+    const [contra, setContra] = useState("");
 
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        onGuardar({nombre, email, edad: Number(edad), pais,});
+        const base = {nombre, email, edad: Number(edad), pais};
+        if (!usuarioObtenido) {
+            onGuardar({...base, contra});
+        } else {
+            onGuardar(base as CrearUsuario);
+        }
     }
 
     return (
         <Contenedor>
             <Formulario onSubmit={handleSubmit}>
-                <Titulo>Editar usuario</Titulo>
+                <Titulo>
+                    {usuarioObtenido ? "Editar usuario" : "Añadir usuario"}
+                </Titulo>
 
                 <label>
                     Nombre
@@ -88,13 +96,20 @@ function FormularioUsuario({usuarioObtenido, onGuardar, isLoading = false, error
                     <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
                            placeholder="usuario@email.com"/>
                 </label>
-
+                {!usuarioObtenido && (
+                    <label>
+                        Contraseña
+                        <input type="password" required minLength={8} maxLength={72}
+                               value={contra} onChange={(e) => setContra(e.target.value)}
+                               placeholder="Entre 8 y 72 caracteres"/>
+                    </label>
+                )}
                 <Fila>
                     <label>
                         Edad
                         <input type="number" required min="0" value={edad}
                                onChange={(e) => setEdad(e.target.value)}
-                               placeholder="Ej: 26"/>
+                               placeholder="Entre 13 a 120 años"/>
                     </label>
                     <label>
                         País
@@ -105,9 +120,8 @@ function FormularioUsuario({usuarioObtenido, onGuardar, isLoading = false, error
 
                 {error && <MensajeError>Error: {error}</MensajeError>}
                 <BotonesFormulario>
-                    <BotonBlanco onClick={() => navigate("/usuarios")}>Cancelar</BotonBlanco>
-                    <Boton type="submit" disabled={isLoading}>
-                        {isLoading ? "Guardando.." : "Guardar cambios"}
+                    <BotonBlanco onClick={() => navigate("/usuarios")}>Cancelar</BotonBlanco>                    <Boton type="submit" disabled={isLoading}>
+                        {isLoading ? "Guardando.." : usuarioObtenido ? "Guardar cambios" : "Añadir usuario"}
                     </Boton>
                 </BotonesFormulario>
             </Formulario>

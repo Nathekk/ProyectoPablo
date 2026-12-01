@@ -6,6 +6,7 @@ import { Centrado } from "../components/ui/Contenedor.tsx";
 import { Tarjeta } from "../components/ui/Tarjeta.tsx";
 import { Titulo, Enunciado, MensajeError } from "../components/ui/Texto.tsx";
 import Cargando from "../components/layout/Cargando.tsx";
+import {API_URL} from "../utils/api.ts";
 
 const CabeceraPerfil = styled.div`
     display: flex;
@@ -52,7 +53,7 @@ function Perfil() {
     const { usuario } = useAuth();
 
     const { data: infoExtra, isLoading, error } = useGet<Usuario>(
-        usuario ? `http://localhost:3000/usuarios/${usuario.id}` : ""
+        usuario ? API_URL + `/usuarios/${usuario.id}` : ""
     );
 
     if (!usuario) return null;

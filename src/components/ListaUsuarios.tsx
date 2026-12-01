@@ -12,9 +12,16 @@ import {Centrado} from "./ui/Contenedor.tsx";
 import {Tabla, FilaTabla, Acciones} from "./ui/Tabla.tsx";
 import EliminarUsuario from "./EliminarUsuario.tsx";
 import {useDebounce} from "../hooks/useDebounce.ts";
+import {API_URL} from "../utils/api.ts";
 
 const BotonAccion = styled(Boton)`
     width: 30%;
+`;
+
+const BotonAnadir = styled(Boton)`
+    margin: ${({theme}) => theme.espaciado.xl};
+    width: 200px;
+    font-size: 16px;
 `;
 
 const Buscador = styled(Campo)`
@@ -32,8 +39,6 @@ const Mostrando = styled(Enunciado)`
     margin: ${({theme}) => theme.espaciado.md};
 `
 
-const URL_MONGO = "http://localhost:3000";
-
 function ListaUsuarios() {
     const navigate = useNavigate();
     const [busqueda, setBusqueda] = useState("");
@@ -43,11 +48,11 @@ function ListaUsuarios() {
     const [pagina, setPagina] = useState(1);
 
     const [recarga, setRecarga] = useState(0);
-    const urlInicial = `${URL_MONGO}/usuarios/?q=${encodeURIComponent(busquedaDebounced.trim())}&r=${recarga}`;
+    const urlInicial = API_URL + `/usuarios/?q=${encodeURIComponent(busquedaDebounced.trim())}&r=${recarga}`;
     const {data, isLoading, error} = useGet<RespuestaUsuarios>(paginaUrl ?? urlInicial);
 
     const Pagina = (url: string, nuevaPagina: number) => {
-        setPaginaUrl(new URL(url, URL_MONGO).toString());
+        setPaginaUrl(new URL(url, API_URL).toString());
         setPagina(nuevaPagina);
     };
 
@@ -59,6 +64,9 @@ function ListaUsuarios() {
 
     return (
         <>
+            <BotonAnadir type="button" onClick={() => navigate("/usuarios/addUsuario")}>
+                Añadir Usuario
+            </BotonAnadir>
             <Buscador type="text" placeholder="Buscar por nombre" value={busqueda}
                       onChange={(e) => alBuscar(e.target.value)}/>
             {isLoading ? (

@@ -4,6 +4,7 @@ import {useParams, useNavigate} from "react-router";
 import Cargando from "../components/layout/Cargando.tsx";
 import type {CrearJuego, Videojuego} from "../Typescript/Videojuego.ts";
 import FormularioVideojuego from "../components/FormularioJuego.tsx";
+import {API_URL} from "../utils/api.ts";
 
 function EditarJuego() {
     //leer la id de la url
@@ -12,11 +13,11 @@ function EditarJuego() {
 
     //cargar el juego get para el formulario
     const {data: juego, isLoading: loadingGet, error: errorGet} =
-        useGet<Videojuego>(`http://localhost:3000/juegos/${id}/`);
+        useGet<Videojuego>(API_URL + `/juegos/${id}/`);
 
     //hook del useput
     const {isLoading, error, actualizar} =
-        usePut<Videojuego, CrearJuego>(`http://localhost:3000/juegos/${id}/`);
+        usePut<Videojuego, CrearJuego>(API_URL + `/juegos/${id}/`);
 
     async function Guardar(datos: CrearJuego) {
         const actualizado = await actualizar(datos);

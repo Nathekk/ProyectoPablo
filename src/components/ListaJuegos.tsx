@@ -13,6 +13,7 @@ import {Tabla, FilaTabla, Acciones} from "./ui/Tabla.tsx";
 import EliminarJuego from "./EliminarJuego.tsx";
 import {useDebounce} from "../hooks/useDebounce.ts";
 import {useAuth} from "../context/AuthContext.tsx";
+import {API_URL} from "../utils/api.ts";
 
 const BotonAccion = styled(Boton)`
     width: 30%;
@@ -37,8 +38,6 @@ const Mostrando = styled(Enunciado)`
     margin: ${({theme}) => theme.espaciado.md};
 `;
 
-const URL_MONGO = "http://localhost:3000";
-
 function ListaJuegos() {
     const navigate = useNavigate();
     const [busqueda, setBusqueda] = useState("");
@@ -48,12 +47,12 @@ function ListaJuegos() {
     const [recarga, setRecarga] = useState(0);
     const {usuario} = useAuth();
     const esAdmin = usuario?.rol === "admin";
-    const urlInicial = `${URL_MONGO}/juegos/?q=${encodeURIComponent(busquedaDebounced.trim())}&r=${recarga}`;
+    const urlInicial = API_URL + `/juegos/?q=${encodeURIComponent(busquedaDebounced.trim())}&r=${recarga}`;
     const {data, isLoading, error} = useGet<RespuestaJuegos>(paginaUrl ?? urlInicial);
 
 
     const Pagina = (url: string, nuevaPagina: number) => {
-        setPaginaUrl(new URL(url, URL_MONGO).toString());
+        setPaginaUrl(new URL(url, API_URL).toString());
         setPagina(nuevaPagina);
     };
 
