@@ -5,7 +5,7 @@ import {useGet} from "../hooks/useGet.ts"
 import {useState} from "react";
 import Cargando from "./layout/Cargando.tsx";
 import Paginacion from "./Paginacion.tsx";
-import {Boton} from "./ui/Boton.tsx";
+import {Boton, BotonBlanco} from "./ui/Boton.tsx";
 import {Campo} from "./ui/Campo.tsx";
 import {Enunciado} from "./ui/Texto.tsx";
 import {Centrado} from "./ui/Contenedor.tsx";
@@ -97,7 +97,7 @@ function ListaJuegos() {
                                     <th>Plataformas</th>
                                     <th>Precio</th>
                                     <th>Puntuación</th>
-                                    {esAdmin && <th>Acciones</th>}
+                                    <th>Acciones</th>
                                 </FilaTabla>
                                 </thead>
                                 <tbody>
@@ -108,22 +108,29 @@ function ListaJuegos() {
                                         <td>{juego.plataformas.join(", ")}</td>
                                         <td>{juego.precio} €</td>
                                         <td>{juego.puntuacion}</td>
-                                        {esAdmin && (
-                                            <td>
-                                                <Acciones>
-                                                    <BotonAccion type="button"
-                                                                 onClick={() => navigate(`/juegos/editar/${juego.id}`)}>
-                                                        Editar
-                                                    </BotonAccion>
-                                                    <EliminarJuego idJuego={juego.id} onEliminado={() => {
-                                                        setPaginaUrl(null);
-                                                        setPagina(1);
-                                                        setRecarga(recarga + 1);
-                                                    }}
-                                                    />
-                                                </Acciones>
-                                            </td>
-                                        )}
+                                        <td>
+                                            <Acciones>
+                                                <BotonBlanco type="button"
+                                                             onClick={() => navigate(`/juegos/detalle/${juego.id}`)}>
+                                                    Ver
+                                                </BotonBlanco>
+                                                {esAdmin && (
+                                                    <>
+                                                        <BotonAccion type="button"
+                                                                     onClick={() => navigate(`/juegos/editar/${juego.id}`)}>
+                                                            Editar
+                                                        </BotonAccion>
+                                                        <EliminarJuego idJuego={juego.id} onEliminado={() => {
+                                                            setPaginaUrl(null);
+                                                            setPagina(1);
+                                                            setRecarga(recarga + 1);
+                                                        }}
+                                                        />
+                                                    </>
+                                                )}
+
+                                            </Acciones>
+                                        </td>
                                     </FilaTabla>
                                 ))}
                                 </tbody>

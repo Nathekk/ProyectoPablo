@@ -13,6 +13,7 @@ import EditarJuego from "./pages/EditarJuego.tsx";
 import EditarUsuario from "./pages/EditarUsuario.tsx";
 import RutaPrivada from "./components/RutaPrivada.tsx";
 import Perfil from "./pages/Perfil.tsx";
+import PerfilJuego from "./pages/PerfilJuego.tsx";
 
 const Pagina = styled.div`
     background-color: ${({theme}) => theme.color.fondo};
@@ -37,6 +38,7 @@ function App() {
                     <Route path="/login" element={<Login/>}/>
                     <Route path="/registro" element={<Registro/>}/>
                     <Route path="/" element={<Navigate to="/inicio"/>}/>
+                    <Route path="/juegos/detalle/:id" element={<RutaPrivada><PerfilJuego/></RutaPrivada>}/>
 
                     {/*privado*/}
                     <Route path="/inicio" element={<RutaPrivada><Inicio/></RutaPrivada>}/>
