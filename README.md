@@ -1,75 +1,70 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web desarrollada con React y TypeScript que permite gestionar videojuegos y usuarios mediante una API REST.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Instrucciones de instalación y ejecución
+Antes de iniciar el proyecto, es necesario tener instalados los siguientes componentes:
 
-## React Compiler
+- **Node.js:** En mi caso, utilizo la versión `v26.10.0`.
+- **npm:** Gestor de paquetes de Node.js.
+- **Backend:** El servidor debe estar iniciado y funcionando. Por defecto, utiliza `http://localhost:3000`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Clonar el repositorio
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Nathekk/ProyectoPablo
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Accedemos a la carpeta del proyecto:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd proyecto-react
 ```
+
+### Instalar dependencias
+
+```bash
+npm install
+```
+
+### Iniciar la aplicación
+
+```bash
+npm run dev
+```
+
+Una vez iniciado el servidor de desarrollo, abrimos en el navegador la URL que nos indique la terminal.
+
+---
+
+## Acceso a la aplicación y roles
+
+### Usuario estándar (`usuario`)
+
+Puedes registrarte creando un usuario nuevo y posteriormente iniciar sesión con sus credenciales.
+
+Este rol permite visualizar la página de inicio, consultar los videojuegos, acceder a sus detalles y consultar el perfil personal.
+
+No dispone de permisos para crear, editar ni eliminar videojuegos o usuarios.
+
+### Administrador (`admin`)
+
+Existe un usuario administrador creado previamente. Para consultar sus credenciales, dirígete al archivo del proyecto donde se encuentran especificadas.
+
+Dispone de permisos para gestionar los videojuegos y los usuarios.
+
+---
+
+## Funcionalidades implementadas
+
+- **Autenticación:** Inicio y cierre de sesión mediante JWT, gestión global con Context API y persistencia de sesión mediante localStorage.
+- **Control de acceso:** Rutas protegidas y permisos diferenciados según el rol del usuario.
+- **Gestión CRUD:** Operaciones de creación, consulta, edición y eliminación de videojuegos, así como consulta, edición y eliminación de usuarios.
+- **Búsqueda y paginación:** Búsquedas automáticas con Debounce, cancelación de peticiones mediante AbortController y paginación de resultados.
+- **Custom Hooks:** Encapsulación de las peticiones HTTP y de la lógica de autenticación para facilitar la reutilización del código.
+- **Navegación:** Gestión de rutas mediante React Router, incluyendo rutas dinámicas y página de error 404.
+- **Interfaz visual:** Diseño mediante Emotion, componentes reutilizables y tematización.
+- **Formularios:** Formularios controlados, validaciones, gestión de errores y estados de carga.
+
+---
