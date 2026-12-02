@@ -107,7 +107,7 @@ function FormularioUsuario({usuarioObtenido, onGuardar, isLoading = false, error
                 <Fila>
                     <label>
                         Edad
-                        <input type="number" required min="0" value={edad}
+                        <input type="number" required min="13" max="120" value={edad}
                                onChange={(e) => setEdad(e.target.value)}
                                placeholder="Entre 13 a 120 años"/>
                     </label>

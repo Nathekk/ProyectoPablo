@@ -15,6 +15,7 @@ import RutaPrivada from "./components/RutaPrivada.tsx";
 import Perfil from "./pages/Perfil.tsx";
 import PerfilJuego from "./pages/PerfilJuego.tsx";
 import NuevoUsuario from "./pages/NuevoUsuario.tsx";
+import PerfilUsuario from "./pages/PerfilUsuario";
 
 const Pagina = styled.div`
     background-color: ${({theme}) => theme.color.fondo};
@@ -51,6 +52,7 @@ function App() {
                     <Route path="/juegos/editar/:id" element={<RutaPrivada soloAdmin><EditarJuego/></RutaPrivada>}/>
                     <Route path="/usuarios" element={<RutaPrivada soloAdmin><ListaUsuarios/></RutaPrivada>}/>
                     <Route path="/usuarios/editar/:id" element={<RutaPrivada soloAdmin><EditarUsuario/></RutaPrivada>}/>
+                    <Route path="/usuarios/detalle/:id" element={<RutaPrivada soloAdmin><PerfilUsuario/></RutaPrivada>}/>
                     <Route path="/usuarios/addUsuario" element={<RutaPrivada soloAdmin><NuevoUsuario/></RutaPrivada>}/>
                     <Route path="*" element={<NotFound/>}/>
                 </Routes>

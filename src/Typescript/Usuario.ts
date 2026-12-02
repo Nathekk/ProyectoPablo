@@ -3,7 +3,6 @@ export interface Usuario {
     nombre: string;
     email: string;
     rol: string;
-    activo: boolean;
     edad?: number;
     pais?: string;
 }

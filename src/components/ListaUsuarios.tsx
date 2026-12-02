@@ -5,7 +5,7 @@ import {useGet} from "../hooks/useGet.ts"
 import {useState} from "react";
 import Cargando from "./layout/Cargando.tsx";
 import Paginacion from "./Paginacion.tsx";
-import {Boton} from "./ui/Boton.tsx";
+import {Boton, BotonBlanco} from "./ui/Boton.tsx";
 import {Campo} from "./ui/Campo.tsx";
 import {Enunciado} from "./ui/Texto.tsx";
 import {Centrado} from "./ui/Contenedor.tsx";
@@ -107,6 +107,10 @@ function ListaUsuarios() {
                                         <td>{usuario.rol}</td>
                                         <td>
                                             <Acciones>
+                                                <BotonBlanco type="button"
+                                                             onClick={() => navigate(`/usuarios/detalle/${usuario.id}`)}>
+                                                    Ver
+                                                </BotonBlanco>
                                                 <BotonAccion type="button"
                                                              onClick={() => navigate(`/usuarios/editar/${usuario.id}`)}>
                                                     Editar

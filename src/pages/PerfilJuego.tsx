@@ -56,11 +56,11 @@ function PerfilJuego() {
 
                     <Dato>
                         <Tipo>Precio</Tipo>
-                        <Enunciado>{juego.precio}</Enunciado>
+                        <Enunciado>{juego.precio} €</Enunciado>
                     </Dato>
                     <Dato>
                         <Tipo>Puntuación</Tipo>
-                        <Enunciado>{juego.puntuacion}</Enunciado>
+                        <Enunciado>{juego.puntuacion} / 10</Enunciado>
                     </Dato>
                     <Dato>
                         <Tipo>Stock</Tipo>
