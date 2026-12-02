@@ -9,6 +9,7 @@ import {Titulo, Enunciado, MensajeError} from "../components/ui/Texto.tsx";
 import {usePost} from "../hooks/usePost.ts";
 import {useAuth} from "../context/AuthContext.tsx";
 import {API_URL} from "../utils/api.ts";
+import type {Credenciales, RespuestaLogin} from "../Typescript/Auth.ts";
 
 const EnlaceRegistro = styled.p`
     text-align: center;
@@ -21,23 +22,6 @@ const EnlaceRegistro = styled.p`
     }
 `;
 
-interface Credenciales {
-    nombre: string;
-    email: string;
-    contra: string;
-}
-
-interface RespuestaLogin {
-    msg: string;
-    user: {
-        _id: string;
-        nombre: string;
-        email: string;
-        rol: string;
-        activo: boolean;
-    };
-    token: string;
-}
 
 function Login() {
     const navigate = useNavigate();

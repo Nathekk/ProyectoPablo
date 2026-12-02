@@ -87,7 +87,7 @@ function Perfil() {
                     )}
 
                     {isLoading && (
-                        <Dato style={{ justifyContent: "center" }}>
+                        <Dato>
                             <Cargando />
                         </Dato>
                     )}

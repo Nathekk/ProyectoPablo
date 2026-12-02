@@ -8,6 +8,7 @@ import {Boton} from "../components/ui/Boton.tsx";
 import {Titulo, Enunciado, MensajeError} from "../components/ui/Texto.tsx";
 import {usePost} from "../hooks/usePost.ts";
 import {API_URL} from "../utils/api.ts";
+import type {DatosRegistro, RespuestaRegistro} from "../Typescript/Auth.ts";
 
 const EnlaceLogin = styled.p`
     text-align: center;
@@ -20,22 +21,6 @@ const EnlaceLogin = styled.p`
     }
 `;
 
-interface DatosRegistro {
-    nombre: string;
-    email: string;
-    contra: string;
-}
-
-interface RespuestaRegistro {
-    msg: string;
-    user: {
-        _id: string;
-        nombre: string;
-        email: string;
-        rol: string;
-        activo: boolean;
-    };
-}
 
 function Registro() {
     const navigate = useNavigate();
@@ -44,6 +29,8 @@ function Registro() {
     const [email, setEmail] = useState("");
     const [contra, setContra] = useState("");
     const [contra2, setContra2] = useState("");
+    const [edad, setEdad] = useState("");
+    const [pais, setPais] = useState("");
     const [errorLocal, setErrorLocal] = useState<string | null>(null);
 
     const {isLoading, error, post} = usePost<RespuestaRegistro, DatosRegistro>(
@@ -59,7 +46,7 @@ function Registro() {
             return;
         }
 
-        const respuesta = await post({nombre, email, contra});
+        const respuesta = await post({nombre, email, contra, edad: Number(edad), pais});
         if (respuesta) {
             navigate("/login");
         }
@@ -78,6 +65,14 @@ function Registro() {
                 <Campo type="email" required placeholder="usuario@gmail.com"
                        value={email} onChange={(e) => setEmail(e.target.value)}/>
 
+                <Enunciado>Edad</Enunciado>
+                <Campo type="number" required min="13" max="120" placeholder="de 13 a 120 años"
+                       value={edad} onChange={(e) => setEdad(e.target.value)}/>
+
+                <Enunciado>Pais</Enunciado>
+                <Campo type="text" required placeholder="ej: ES"
+                       value={pais} onChange={(e) => setPais(e.target.value)}/>
+
                 <Enunciado>Contraseña</Enunciado>
                 <Campo type="password" required placeholder="Contraseña"
                        value={contra} onChange={(e) => setContra(e.target.value)}/>
@@ -85,6 +80,7 @@ function Registro() {
                 <Enunciado>Repetir contraseña</Enunciado>
                 <Campo type="password" required placeholder="Repite la contraseña"
                        value={contra2} onChange={(e) => setContra2(e.target.value)}/>
+
 
                 {(errorLocal || error) && (
                     <MensajeError>{errorLocal ?? `Error: ${error}`}</MensajeError>
