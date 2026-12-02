@@ -60,7 +60,7 @@ Dispone de permisos para gestionar los videojuegos y los usuarios.
 
 - **Autenticación:** Inicio y cierre de sesión mediante JWT, gestión global con Context API y persistencia de sesión mediante localStorage.
 - **Control de acceso:** Rutas protegidas y permisos diferenciados según el rol del usuario.
-- **Gestión CRUD:** Operaciones de creación, consulta, edición y eliminación de videojuegos, así como consulta, edición y eliminación de usuarios.
+- **Gestión CRUD:** Operaciones de creación, consulta, edición y eliminación de videojuegos, así como consulta, creacion, edición y eliminación de usuarios.
 - **Búsqueda y paginación:** Búsquedas automáticas con Debounce, cancelación de peticiones mediante AbortController y paginación de resultados.
 - **Custom Hooks:** Encapsulación de las peticiones HTTP y de la lógica de autenticación para facilitar la reutilización del código.
 - **Navegación:** Gestión de rutas mediante React Router, incluyendo rutas dinámicas y página de error 404.

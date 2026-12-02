@@ -10,7 +10,7 @@ interface Props {
 }
 
 function EliminarUsuario({idUsuario, onEliminado}: Props) {
-    const {isLoading, error, remove} = useDelete(API_URL + `/usuarios/${idUsuario}`);
+    const {isLoading, error, remove} = useDelete(API_URL + `/usuarios/${idUsuario}/`);
     const [abierto, setAbierto] = useState(false);
 
     async function handleEliminar() {

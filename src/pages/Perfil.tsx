@@ -53,7 +53,7 @@ function Perfil() {
     const { usuario } = useAuth();
 
     const { data: infoExtra, isLoading, error } = useGet<Usuario>(
-        usuario ? API_URL + `/usuarios/${usuario.id}` : ""
+        usuario ? API_URL + `/usuarios/${usuario.id}/` : ""
     );
 
     if (!usuario) return null;

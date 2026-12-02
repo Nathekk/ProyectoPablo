@@ -10,7 +10,7 @@ interface Props {
 }
 
 function EliminarJuego({idJuego, onEliminado}: Props) {
-    const {isLoading, error, remove} = useDelete(API_URL + `/juegos/${idJuego}`);
+    const {isLoading, error, remove} = useDelete(API_URL + `/juegos/${idJuego}/`);
     const [abierto, setAbierto] = useState(false);
 
     async function handleConfirmar() {
